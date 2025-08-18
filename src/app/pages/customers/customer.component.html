@@ -1,0 +1,21 @@
+<!-- components/customer-list/customer-list.component.html -->
+<nz-spin [nzSpinning]="loading">
+  <div class="customer-grid">
+    <nz-row [nzGutter]="16">
+      <nz-col nzXs="24" nzSm="12" nzMd="8" nzLg="6" *ngFor="let c of customers">
+        <nz-card nzHoverable>
+          <nz-card-meta
+            nzTitle="{{ c.name }}"
+            nzDescription="Codigo: {{ c.code }}">
+          </nz-card-meta>
+        <br/>
+          <div class="card-actions">
+            <button nz-button nzType="primary" nzShape="circle" (click)="createOrder(c)">
+              <i nz-icon nzType="plus">Crear pedido</i>
+            </button>
+          </div>
+        </nz-card>
+      </nz-col>
+    </nz-row>
+  </div>
+</nz-spin>

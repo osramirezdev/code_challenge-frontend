@@ -1,0 +1,19 @@
+<nz-row [nzGutter]="16">
+  <nz-col nzXs="24" nzSm="12" nzMd="8" nzLg="6" *ngFor="let p of products">
+    <nz-card nzHoverable>
+      <nz-card-meta [nzTitle]="p.name ?? ''" [nzDescription]="p.description ?? ''"></nz-card-meta>
+
+      <div class="controls">
+        <button nz-button (click)="dec(p)">-</button>
+        <input nz-input type="number" [value]="quantities.get(p.id!) ?? 0"
+          (input)="onQtyInput(p, $any($event.target).value)" />
+        <button nz-button (click)="inc(p)">+</button>
+      </div>
+
+      <div class="price">
+        Precio: {{ unitPrices.get(p.id!) ?? 0 }} <br />
+        Sub Total: {{ (unitPrices.get(p.id!) ?? 0) * (quantities.get(p.id!) ?? 0) }}
+      </div>
+    </nz-card>
+  </nz-col>
+</nz-row>

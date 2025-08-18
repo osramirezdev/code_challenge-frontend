@@ -1,0 +1,70 @@
+<h2>Lista de Pedidos</h2>
+
+<nz-spin [nzSpinning]="loading">
+  <nz-table
+    class="order-table"
+    [nzData]="orders"
+    nzBordered
+    [nzFrontPagination]="false"
+    nzSize="middle"
+  >
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Fecha</th>
+        <th>Estado</th>
+        <th style="text-align:right">Total</th>
+        <th>Detalles</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <ng-container *ngFor="let order of orders; let i = index">
+        <tr>
+          <td>{{ order.id }}</td>
+          <td>{{ order.customer?.name }}</td>
+          <td>{{ order.orderDate | date: 'medium' }}</td>
+          <td>
+            <nz-tag [nzColor]="statusColor(order.status)">{{ order.status }}</nz-tag>
+          </td>
+          <td style="text-align:right">
+            {{ order.totalAmount | number:'1.0-0' }}
+          </td>
+          <td>
+            <button nz-button nzType="link" (click)="toggleExpand(order.id)">
+              {{ isExpanded(order.id) ? 'Ocultar' : 'Ver detalles' }}
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="isExpanded(order.id)" class="detail-row">
+          <td colspan="6">
+            <nz-card nzBordered>
+              <nz-table [nzData]="order.details ?? []" nzSize="small">
+                <thead>
+                  <tr>
+                    <th>Producto</th>
+                    <th>Familia</th>
+                    <th style="text-align:right">Cantidad</th>
+                    <th style="text-align:right">Precio u.</th>
+                    <th style="text-align:right">Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let d of order.details">
+                    <td>{{ d.product?.name }}</td>
+                    <td>{{ d.product?.categoria?.name }}</td>
+                    <td style="text-align:right">{{ d.quantity }}</td>
+                    <td style="text-align:right">{{ d.unitPrice | number:'1.0-0' }}</td>
+                    <td style="text-align:right">{{ d.subTotal | number:'1.0-0' }}</td>
+                  </tr>
+                </tbody>
+              </nz-table>
+            </nz-card>
+          </td>
+        </tr>
+      </ng-container>
+    </tbody>
+  </nz-table>
+</nz-spin>

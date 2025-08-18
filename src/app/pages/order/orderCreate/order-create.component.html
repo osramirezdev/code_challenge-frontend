@@ -1,0 +1,33 @@
+<nz-spin [nzSpinning]="loading">
+  <form [formGroup]="form" class="order-form">
+    <div class="header">
+      <label>Cliente</label>
+      <ng-container *ngIf="form.value.customer_id; else choose">
+        <nz-select formControlName="customer_id" [nzDisabled]="false">
+          <nz-option *ngFor="let c of customers" [nzValue]="c.id ?? null" [nzLabel]="c.name ?? ''">
+          </nz-option>
+        </nz-select>
+      </ng-container>
+      <ng-template #choose>
+        <nz-select formControlName="customer_id" nzAllowClear>
+          <nz-option *ngFor="let c of customers" [nzValue]="c.id ?? null" [nzLabel]="c.name ?? ''">
+          </nz-option>
+        </nz-select>
+      </ng-template>
+
+      <label>Fecha</label>
+      <nz-date-picker formControlName="order_date"></nz-date-picker>
+
+      <label>Numero</label>
+      <input nz-input formControlName="number" readonly />
+    </div>
+
+    <app-product-selection [products]="products" (itemsChange)="onDetailsChange($event)">
+    </app-product-selection>
+
+    <div class="footer">
+      <h3>Total: {{ totalAmount }}</h3>
+      <button nz-button nzType="primary" (click)="save()">Crear Pedido</button>
+    </div>
+  </form>
+</nz-spin>
